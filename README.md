@@ -1,48 +1,48 @@
-# Broward County Airbnb Market
+# Breast Cancer Diagnosis
 
-What drives Airbnb prices and occupancy around Fort Lauderdale.
+Can measurements of cell nuclei from a biopsy image tell a benign tumor from a malignant one?
 
-**Status:** in progress · Level 2 · cleaning, joins and maps · Project 4 of 10 in my [data analysis portfolio](https://github.com/ElpidioG/DataAnalysis)
+**Status:** in progress · Level 2 · cleaning and first ML models · Project 4 of 10 in my [data analysis portfolio](https://github.com/ElpidioG/DataAnalysis)
 
 ## Business questions
 
-1. What is the typical nightly price by neighborhood and room type?
-2. How many listings belong to hosts with many properties?
-3. Which features (bedrooms, reviews, superhost) go with higher prices?
-4. Where are listings concentrated on the map?
+1. How do benign and malignant tumors differ in size, shape and texture of the cell nuclei?
+2. Which features separate the two groups best?
+3. How accurately can a simple model classify a tumor?
+4. What does a false negative cost here, and how do we reduce it?
 
 ## Features
 
-- [ ] Clean prices stored as text (`$1,250.00`) into numbers
-- [ ] Handle missing values and remove extreme outliers
-- [ ] Merge listings with reviews to count reviews per month
-- [ ] Median price by neighborhood and room type
-- [ ] Share of listings owned by multi-listing hosts
-- [ ] Interactive map of listings colored by price (Plotly)
-- [ ] Summary of findings for a would-be host
+- [ ] Explore the 30 features and the class balance
+- [ ] Compare benign vs malignant distributions (box and violin plots)
+- [ ] Correlation heatmap and removal of redundant features
+- [ ] Train/test split and feature scaling
+- [ ] Logistic regression baseline
+- [ ] Confusion matrix, precision, recall and ROC curve
+- [ ] Plain-language summary focused on recall (missed cancers)
 
 ## Dataset
 
-- **Name:** [Inside Airbnb – Broward County, Florida](https://insideairbnb.com/get-the-data/)
-- **Source:** Inside Airbnb
-- **What's in it:** Listings, calendar and reviews for Broward County, updated quarterly
+- **Name:** [Breast Cancer Wisconsin (Diagnostic)](https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic)
+- **Source:** UCI Machine Learning Repository
+- **What's in it:** 569 biopsies with 30 measurements of cell nuclei each
 - The raw data is not committed to this repo. See [`data/README.md`](data/README.md) for how to download it.
 
 ## Tech stack
 
 - Python 3
 - pandas
-- Plotly
 - seaborn
+- scikit-learn
 - Jupyter
 
-**Concepts:** Data cleaning, string-to-number conversion, outliers, `merge`, interactive maps
+**Concepts:** EDA by class, feature scaling, train/test split, logistic regression, confusion matrix, recall vs precision
 
 ## Run locally
 
 ```bash
-git clone https://github.com/ElpidioG/broward-airbnb-market-analysis.git
-cd broward-airbnb-market-analysis
+git clone https://github.com/ElpidioG/breast-cancer-diagnosis.git
+cd breast-cancer-diagnosis
 pip install -r requirements.txt
 # download the dataset into data/ (see data/README.md)
 jupyter notebook notebooks/analysis.ipynb
@@ -51,7 +51,7 @@ jupyter notebook notebooks/analysis.ipynb
 ## Project structure
 
 ```
-broward-airbnb-market-analysis/
+breast-cancer-diagnosis/
 ├── data/               # raw data (downloaded, not committed)
 ├── notebooks/
 │   └── analysis.ipynb  # the full analysis, step by step
